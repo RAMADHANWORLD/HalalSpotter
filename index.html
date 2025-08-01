@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TJ Halal Finder – Find Verified Halal Restaurants Near You</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Find verified halal restaurants near you with TJ Halal Finder. Discover dine-in, takeaway, and dark kitchen options with reviews, directions, and contact information.">
+    <meta name="keywords" content="halal restaurants, halal food, muslim food, halal finder, islamic food, halal dining, halal takeaway">
+    <meta name="author" content="TJ Halal Finder">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="TJ Halal Finder – Find Verified Halal Restaurants Near You">
+    <meta property="og:description" content="Discover the best halal restaurants in your area. Search by location, category, and ratings.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tj-halal-finder.replit.app">
+    <meta property="og:image" content="https://pixabay.com/get/g5b5e4fa94d91e6e526c7b07bb208d7137598478297045b785a0d416c6057cc61c50f6955b7861ab7262067472296a42e5ec4439c7c7b06cd074a66f9bd6ee6f7_1280.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TJ Halal Finder – Find Verified Halal Restaurants Near You">
+    <meta name="twitter:description" content="Discover the best halal restaurants in your area. Search by location, category, and ratings.">
+    <meta name="twitter:image" content="https://pixabay.com/get/g5b5e4fa94d91e6e526c7b07bb208d7137598478297045b785a0d416c6057cc61c50f6955b7861ab7262067472296a42e5ec4439c7c7b06cd074a66f9bd6ee6f7_1280.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Google Analytics (Placeholder) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TJ Halal Finder",
+        "description": "Find verified halal restaurants near you",
+        "url": "https://tj-halal-finder.replit.app",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://tj-halal-finder.replit.app/?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">TJ Halal Finder</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="add-restaurant.html" class="nav-link">Add Restaurant</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">TJ Halal Finder</span>
+                    <br>
+                    <span class="hero-subtitle">Eat Pure, Find Halal</span>
+                </h1>
+                <p class="hero-description">
+                    Discover verified halal restaurants near you. From fine dining to quick takeaways, 
+                    find your perfect halal meal with confidence.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="find-nearby-btn">
+                        <i class="fas fa-location-dot"></i>
+                        Find Nearby Restaurants
+                    </button>
+                    <button class="btn btn-secondary" id="search-toggle-btn">
+                        <i class="fas fa-search"></i>
+                        Search by City
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://pixabay.com/get/g5b5e4fa94d91e6e526c7b07bb208d7137598478297045b785a0d416c6057cc61c50f6955b7861ab7262067472296a42e5ec4439c7c7b06cd074a66f9bd6ee6f7_1280.jpg" alt="Modern halal restaurant interior" loading="lazy">
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search-section" style="display: none;">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search by restaurant name, city, or cuisine...">
+                    <button class="search-btn" id="search-btn">Search</button>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">All</button>
+                    <button class="filter-tab" data-category="dine-in">🍽️ Dine-in</button>
+                    <button class="filter-tab" data-category="takeaway">🛍️ Takeaway</button>
+                    <button class="filter-tab" data-category="dark-kitchen">🏠 Dark Kitchen</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Status -->
+    <div class="location-status" id="location-status" style="display: none;">
+        <div class="container">
+            <div class="status-message">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span id="status-text">Getting your location...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurants Section -->
+    <main class="restaurants-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="section-title">Featured Halal Restaurants</h2>
+                <p id="section-subtitle">Discover amazing halal dining experiences</p>
+            </div>
+            
+            <!-- Map Container -->
+            <div class="map-container" id="map-container" style="display: none;">
+                <div class="map-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Restaurant Locations</h3>
+                    <button class="map-toggle" id="map-toggle">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                <div class="custom-map" id="custom-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Interactive map will appear here when restaurants are loaded</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Restaurant Grid -->
+            <div class="restaurants-grid" id="restaurants-grid">
+                <!-- Initial placeholder content will be replaced by JavaScript -->
+                <div class="no-results" id="initial-message">
+                    <div class="no-results-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Ready to Find Halal Restaurants?</h3>
+                    <p>Click "Find Nearby Restaurants" to discover halal dining options near you, or use the search to explore by city.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose TJ Halal Finder?</h2>
+                <p>Your trusted companion for halal dining</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-halves"></i>
+                    </div>
+                    <h3>Verified Halal</h3>
+                    <p>All restaurants are carefully verified to ensure authentic halal compliance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+                    <h3>Location-Based</h3>
+                    <p>Find restaurants near your current location with accurate distance calculations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Optimized for all devices - search and discover on the go</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Quality Ratings</h3>
+                    <p>Real reviews and ratings from the Muslim community</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🍽️</span>
+                        <span class="logo-text">TJ Halal Finder</span>
+                    </div>
+                    <p class="footer-description">
+                        Your trusted guide to finding authentic halal restaurants worldwide.
+                        Eat pure, find halal.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="add-restaurant.html">Add Restaurant</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@tjhalalfinder.com</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-HALAL</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Serving Globally</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TJ Halal Finder. All rights reserved.</p>
+                <p>Made with ❤️ for the Muslim community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/restaurants.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
