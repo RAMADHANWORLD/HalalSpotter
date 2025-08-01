@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TJ Halal Finder - Find Nearby Halal Restaurants</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    h1 {
+      color: #00e676;
+      margin-top: 30px;
+    }
+    #findBtn {
+      background-color: #00e676;
+      color: #000;
+      padding: 15px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 20px;
+    }
+    #restaurants {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+    .restaurant {
+      background-color: #1f1f1f;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .restaurant h3 {
+      margin: 0 0 5px 0;
+      color: #00e676;
+    }
+    a {
+      color: #00bcd4;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍽️ TJ Halal Finder</h1>
+  <p>Find halal restaurants near you — fast, reliable, global 🌍</p>
+  <button id="findBtn">📍 Find Nearby Halal Restaurants</button>
+  <div id="restaurants"></div>
+
+  <script>
+    const API_KEY = 'YOUR_GOOGLE_API_KEY'; // Add your API key here
+    document.getElementById("findBtn").addEventListener("click", () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        alert("Geolocation not supported.");
+      }
+    });
+
+    function showPosition(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const radius = 9000; // 9 km in meters
+
+      const proxy = "https://cors-anywhere.herokuapp.com/"; // May not be needed on Replit
+      const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${lat},${lng}&radius=${radius}&keyword=halal&key=${API_KEY}`;
+
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          if (data.results) {
+            displayRestaurants(data.results);
+          } else {
+            document.getElementById("restaurants").innerHTML = "<p>No halal restaurants found nearby.</p>";
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          document.getElementById("restaurants").innerHTML = "<p>API Error. Check key or enable billing.</p>";
+        });
+    }
+
+    function displayRestaurants(places) {
+      const container = document.getElementById("restaurants");
+      container.innerHTML = "";
+      places.forEach(place => {
+        const div = document.createElement("div");
+        div.className = "restaurant";
+        div.innerHTML = `
+          <h3>${place.name}</h3>
+          <p>${place.vicinity}</p>
+          <p>Category: ${place.types[0]}</p>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.name + ' ' + place.vicinity)}" target="_blank">🗺️ Get Directions</a>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function showError(error) {
+      alert("Error getting location: " + error.message);
+    }
+  </script>
+</body>
+</html>

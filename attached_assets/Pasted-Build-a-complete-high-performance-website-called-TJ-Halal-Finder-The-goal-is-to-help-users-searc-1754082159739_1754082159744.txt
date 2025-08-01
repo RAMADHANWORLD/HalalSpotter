@@ -1,0 +1,79 @@
+Build a complete, high-performance website called "TJ Halal Finder". The goal is to help users search and find Halal restaurants near them. The website must meet Google SEO and AdSense policies, and support full mobile and desktop views. Features:
+
+🌐 General Layout:
+
+Modern, clean UI using only HTML, CSS, and JavaScript
+
+Responsive and mobile-first design with intuitive layout
+
+Dark mode and light mode toggle
+
+Logo and tagline: "TJ Halal Finder – Eat Pure, Find Halal"
+
+📍 Restaurant Search Functionality:
+
+Auto-detect user’s location using browser geolocation
+
+Integrate Google Maps Places API and Geolocation API
+
+Fetch and display nearby Halal restaurants using keywords: "halal restaurant" and "halal food"
+
+Display:
+
+Restaurant Name
+
+Category (Takeaway, Dine-in, Dark Kitchen)
+
+Full Address
+
+Google Maps location link
+
+Phone number with “📞 Call Now” button
+
+Distance from user
+
+Add a search bar to filter by city or food category
+
+🧭 User Experience Features:
+
+Add a Google Maps preview beside each result
+
+Use icons for categories: 🍽️ Dine-in, 🛍️ Takeaway, 🏠 Dark Kitchen
+
+Include buttons to share a restaurant via WhatsApp or Google Maps
+
+Show results in a card grid format with shadows and hover effects
+
+🔒 Google Policy Compliance:
+
+Use only permitted content (no adult or prohibited food-related)
+
+Add Google Analytics tracking with placeholder ID
+
+Add SEO meta tags, title tags, and Open Graph metadata
+
+Add structured data (Schema.org) for restaurant listings
+
+📝 Extra Pages:
+
+About Us: Mission to promote halal food with trust
+
+Add a Restaurant: Form with Name, Address, Type, Contact
+
+Contact Us: Simple form with Google reCAPTCHA
+
+Footer with: Privacy Policy, Terms of Use, social links
+
+📂 Data Storage:
+
+For now, use static JSON or JS object for a few demo restaurants
+
+Later allow dynamic integration with Firebase or Airtable
+
+🔗 Deployment-Ready:
+
+Hostable on Replit with HTTPS
+
+One-click deploy with working frontend and API integration
+
+Include instructions to insert Google API key safely in JS
